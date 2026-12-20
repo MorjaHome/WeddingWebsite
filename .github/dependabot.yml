@@ -32,16 +32,16 @@ updates:
       branch-name-case: lowercase
     groups:
       frontend-minor-and-patch:
-        update-types: [ "minor", "patch" ]
+        update-types: ["minor", "patch"]
     ignore:
       # Major updates of Angular are done with `ng update`, which also migrates the code
       - dependency-name: "@angular/*"
-        update-types: [ "version-update:semver-major" ]
+        update-types: ["version-update:semver-major"]
       - dependency-name: "angular-eslint"
-        update-types: [ "version-update:semver-major" ]
+        update-types: ["version-update:semver-major"]
       # Angular only supports certain TypeScript versions, so TypeScript is updated together with Angular
       - dependency-name: "typescript"
-        update-types: [ "version-update:semver-major", "version-update:semver-minor" ]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: "/"
