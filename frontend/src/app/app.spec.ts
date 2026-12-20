@@ -35,14 +35,24 @@ describe('App', () => {
   });
 
   it('should create the app', () => {
+    // given
+    // Nothing to prepare, the testing module is configured in beforeEach
+
+    // when
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+
+    // then
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the translated title', async () => {
+    // given
     const fixture = TestBed.createComponent(App);
+
+    // when
     await fixture.whenStable();
+
+    // then
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Wir heiraten!');
   });
