@@ -311,16 +311,20 @@ merge their own pull requests. Every change made by an agent is reviewed by the 
 
 Dependencies are kept up to date with [Dependabot](https://docs.github.com/en/code-security/dependabot), configured
 in [`.github/dependabot.yml`](.github/dependabot.yml). Every Tuesday night, Dependabot checks the Maven dependencies
-of the backend, the GitHub Actions and the repository-wide tools in the root `package.json` (e.g. Prettier) and opens
-pull requests against `develop`:
+of the backend, the npm dependencies of the frontend, the GitHub Actions and the repository-wide tools in the root
+`package.json` (e.g. Prettier) and opens pull requests against `develop`:
 
 - Minor and patch updates are grouped into one pull request per area.
 - Every major update gets its own pull request.
-- Commit messages and pull request titles use `build(deps)` for the backend, `build(deps-dev)` for the tools and
-  `ci(deps)` for GitHub Actions.
-- Branches are named `dependabot/backend/<update>`, `dependabot/tools/<update>` and `dependabot/ci/<update>`.
+- Commit messages and pull request titles use `build(deps)` for the backend and the dependencies of the frontend,
+  `build(deps-dev)` for the development dependencies of the frontend and the tools and `ci(deps)` for GitHub Actions.
+- Branches are named `dependabot/backend/<update>`, `dependabot/frontend/<update>`, `dependabot/tools/<update>` and
+  `dependabot/ci/<update>`.
 - An update of Prettier can change the formatting, so the formatting check of the pull request fails. In this case,
   the files are formatted with `npm run format` on the branch of the pull request.
+- Dependabot does not open major updates of Angular and `angular-eslint` and no minor or major updates of TypeScript.
+  The maintainer runs these updates with `ng update` in `frontend/`, which also migrates the code to changed APIs and
+  updates TypeScript to a version that Angular supports.
 
 Security updates are opened as soon as a vulnerability is known, independent of the schedule.
 
