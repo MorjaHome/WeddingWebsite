@@ -48,6 +48,14 @@
           {
             "context": "Backend: build and test",
             "integration_id": 15368
+          },
+          {
+            "context": "Format: check",
+            "integration_id": 15368
+          },
+          {
+            "context": "Frontend: build and test",
+            "integration_id": 15368
           }
         ]
       }
