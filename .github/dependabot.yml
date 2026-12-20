@@ -17,6 +17,32 @@ updates:
       maven-minor-and-patch:
         update-types: ["minor", "patch"]
 
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "02:00"
+      timezone: "Europe/Berlin"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    pull-request-branch-name:
+      template: "{prefix}/frontend/{name}"
+      branch-name-case: lowercase
+    groups:
+      frontend-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # Major updates of Angular are done with `ng update`, which also migrates the code
+      - dependency-name: "@angular/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "angular-eslint"
+        update-types: ["version-update:semver-major"]
+      # Angular only supports certain TypeScript versions, so TypeScript is updated together with Angular
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

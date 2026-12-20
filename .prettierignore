@@ -7,6 +7,12 @@ backend/mvnw
 backend/mvnw.cmd
 backend/.mvn/
 
+# Angular CLI build output
+frontend/dist/
+frontend/out-tsc/
+frontend/.angular/
+frontend/coverage/
+
 # Exported from the GitHub settings, re-exported instead of edited
 .github/rulesets/
 

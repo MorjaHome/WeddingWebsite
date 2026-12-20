@@ -21,6 +21,12 @@ ij_java_names_count_to_use_import_on_demand = 999
 # IntelliJ IDEA specific: import order (| = blank line, $ = static imports)
 ij_java_imports_layout = java.**, javax.**, jakarta.**, |, org.**, |, com.**, |, *, |, de.morjahome.**, |, $*
 
+[*.ts]
+# Single quotes in TypeScript, as configured for Prettier
+quote_type = single
+# IntelliJ IDEA specific: use single quotes in generated code
+ij_typescript_use_double_quotes = false
+
 [*.md]
 max_line_length = 120
 # Two trailing spaces create a line break in Markdown

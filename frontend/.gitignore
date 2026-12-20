@@ -1,0 +1,6 @@
+# Build output and caches of the Angular CLI
+# All other ignored files are listed in the .gitignore of the repository root
+/dist
+/out-tsc
+/.angular/cache
+/coverage

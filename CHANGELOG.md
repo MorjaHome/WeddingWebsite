@@ -24,5 +24,6 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + PostgreSQL 18 for local development via Docker Compose and for integration tests via Testcontainers
 + Dependabot for weekly dependency updates
 + Prettier for formatting all files except Java
++ Frontend skeleton with Angular 22, Angular Material, Transloco for German and English and ESLint
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop
