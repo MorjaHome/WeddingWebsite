@@ -25,5 +25,6 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Dependabot for weekly dependency updates
 + Prettier for formatting all files except Java
 + Frontend skeleton with Angular 22, Angular Material, Transloco for German and English and ESLint
++ Pre-commit hook that formats the staged files and fixes findings of ESLint
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop
