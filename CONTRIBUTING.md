@@ -315,7 +315,8 @@ once. If ESLint reports a finding that it cannot fix, the commit is stopped and 
   stopped. Stage the whole file or format it first with `npm run format`, then commit again.
 - If Node.js is installed with a version manager (e.g. fnm or nvm), a commit from the IDE may fail with
   `command not found`, as the IDE does not load the version manager. Add the setup of the version manager to
-  `~/.config/husky/init.sh`, e.g. `eval "$(fnm env --shell bash)"` for fnm. Husky runs this file before every hook.
+  `~/.config/husky/init.sh` (on Windows `C:\Users\<user>\.config\husky\init.sh`), e.g. `eval "$(fnm env --shell bash)"`
+  for fnm. The file must use LF line endings. Husky runs it before every hook.
 
 ---
 
