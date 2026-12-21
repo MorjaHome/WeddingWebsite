@@ -42,6 +42,8 @@ jobs:
           files: backend/target/site/jacoco/jacoco.xml
           flags: backend
           disable_search: true
+          # Only the given report is uploaded, so the plugins that search for reports of other languages are not needed
+          plugins: noop
       - name: Upload the test reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -74,13 +76,15 @@ jobs:
         run: npm run build
       - name: Test
         run: npm run test -- --watch=false --coverage
-      - name: Upload the coverage report
+      - name: Upload the coverage report to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: frontend/coverage/weddingwebsite/lcov.info
           flags: frontend
           disable_search: true
+          # Only the given report is uploaded, so the plugins that search for reports of other languages are not needed
+          plugins: noop
 
   format:
     name: "Format: check"
