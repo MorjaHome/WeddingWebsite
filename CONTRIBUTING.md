@@ -296,6 +296,28 @@ Other tags starting with `v` must not be created.
 Rules for code, tests and project structure are documented in the
 [Code Conventions](docs/conventions/code-conventions.md).
 
+### Pre-commit Hook
+
+A pre-commit hook formats the staged files before each commit
+([ADR-0021](docs/adr/0021-run-pre-commit-hook-with-husky-and-lint-staged.md)). It is installed automatically when the
+tools of the repository root are installed:
+
+```sh
+npm install
+```
+
+The hook formats Java files with Spotless, fixes TypeScript and HTML files of the frontend with ESLint and formats all
+other files with Prettier. ESLint needs the packages of the frontend, so `npm install` is also run in `frontend/`
+once. If ESLint reports a finding that it cannot fix, the commit is stopped and the finding is shown.
+
+- Do not skip the hook with `git commit --no-verify`. The CI checks the formatting anyway.
+- If a partially staged file cannot be formatted without touching the changes that are not staged, the commit is
+  stopped. Stage the whole file or format it first with `npm run format`, then commit again.
+- If Node.js is installed with a version manager (e.g. fnm or nvm), a commit from the IDE may fail with
+  `command not found`, as the IDE does not load the version manager. Add the setup of the version manager to
+  `~/.config/husky/init.sh` (on Windows `C:\Users\<user>\.config\husky\init.sh`), e.g. `eval "$(fnm env --shell bash)"`
+  for fnm. The file must use LF line endings. Husky runs it before every hook.
+
 ---
 
 ## AI Agents

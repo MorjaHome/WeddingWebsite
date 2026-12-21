@@ -53,7 +53,9 @@ is run and the diff of the formatted code is reviewed.
 
 ### Enforcement
 
-- A **pre-commit hook** formats the changed files automatically before each commit.
+- A **pre-commit hook** formats the changed files automatically before each commit and fixes findings of ESLint.
+  Findings that cannot be fixed automatically stop the commit. It is installed with `npm install` in the root of the
+  repository, see [CONTRIBUTING.md](../../CONTRIBUTING.md#pre-commit-hook).
 - The **CI checks** the formatting (`spotless:check`, `prettier --check`, `eslint`) and fails if a file is not
   formatted. Run `./mvnw spotless:apply` or `npm run format` to fix it.
 
