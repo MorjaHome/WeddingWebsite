@@ -42,6 +42,11 @@ updates:
       # Angular only supports certain TypeScript versions, so TypeScript is updated together with Angular
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Angular only supports certain Vitest versions, so Vitest is updated together with Angular
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitest/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"

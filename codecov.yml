@@ -1,0 +1,24 @@
+coverage:
+  status:
+    project:
+      backend:
+        target: 80%
+        flags:
+          - backend
+        informational: true
+      frontend:
+        target: 70%
+        flags:
+          - frontend
+        informational: true
+    patch:
+      default:
+        informational: true
+
+flags:
+  backend:
+    paths:
+      - backend/
+  frontend:
+    paths:
+      - frontend/

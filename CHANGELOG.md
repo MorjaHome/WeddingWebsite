@@ -26,5 +26,6 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Prettier for formatting all files except Java
 + Frontend skeleton with Angular 22, Angular Material, Transloco for German and English and ESLint
 + Pre-commit hook that formats the staged files and fixes findings of ESLint
++ Test coverage of the backend and the frontend shown in pull requests with Codecov
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop
