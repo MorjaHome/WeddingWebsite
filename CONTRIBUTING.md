@@ -261,18 +261,20 @@ Releases are planned and executed by the maintainer only. Each release is tracke
 
 1. A `release/<version>` branch is created from `develop`. The version follows
    [Semantic Versioning](https://semver.org/) (see [Versioning](#versioning)).
-2. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
+2. The version in `backend/pom.xml` is set to the new version, e.g. with
+   `./mvnw versions:set -DnewVersion=<version> -DgenerateBackupPoms=false` in `backend/`.
+3. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
    A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
    changelog are updated.
-3. The expiry date in the `security.txt` of the website is updated to one year after the release date.
-4. The release branch is merged into `master` and back into `develop`. Pull requests into `master` have to be up to
+4. The expiry date in the `security.txt` of the website is updated to one year after the release date.
+5. The release branch is merged into `master` and back into `develop`. Pull requests into `master` have to be up to
    date with `master`. As the merge commit of the previous release only exists on `master`, the pull request of the
    release branch is usually behind `master` and is updated first with "Update branch" (which merges `master` into
    the release branch), so that the required checks run again on the updated branch.
-5. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
+6. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
    to the merge commit on `master` and created when the release is published. Publishing the draft only
    after reviewing it avoids wrong tags, as release tags are protected and cannot be changed afterwards.
-6. The milestone of the release is closed.
+7. The milestone of the release is closed.
 
 ### Versioning
 
@@ -285,6 +287,11 @@ Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 | Bug fix (`fix`)      | `PATCH`        | `PATCH`         |
 
 Version `1.0.0` marks the first productive state of the website. Until then, anything may change at any time.
+
+The version is maintained in `backend/pom.xml` only
+([ADR-0023](docs/adr/0023-maintain-release-version-in-backend-pom.md)). It is set in the release branch, and in the
+hotfix branch for a hotfix, so `develop` contains the last released version between two releases. Until the first
+release, the version is `0.0.0`. The frontend has no version of its own, as it is released as part of the image.
 
 Release tags have the format `v<version>`, e.g. `v1.0.0`, and pre-releases `v1.0.0-rc.1`.
 Other tags starting with `v` must not be created.
