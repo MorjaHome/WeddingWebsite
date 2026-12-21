@@ -453,8 +453,8 @@ cases that cannot reasonably be tested automatically are excluded. The exception
 
 ### Coverage
 
-The test coverage is measured and shown in every pull request. It is a target, not a requirement that blocks a
-merge.
+The test coverage is measured and shown in every pull request by [Codecov](https://about.codecov.io/), together with
+the coverage of the changed lines. It is a target, not a requirement that blocks a merge.
 
 | Area     | Target (line coverage) |
 | -------- | ---------------------- |
