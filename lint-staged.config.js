@@ -19,8 +19,9 @@ module.exports = (stagedFiles) => {
   const commands = [];
 
   if (javaFiles.length > 0) {
-    // Spotless formats all Java files of the backend, as its file filter is hard to pass reliably on all platforms
-    commands.push(`${mavenWrapper} -q -f backend/pom.xml spotless:apply`);
+    // Without the file filter, Spotless would format all Java files and lint-staged would commit unstaged ones too
+    const spotlessFiles = javaFiles.map(toSpotlessPattern).join(",");
+    commands.push(`${mavenWrapper} -q -f backend/pom.xml spotless:apply -DspotlessFiles=${spotlessFiles}`);
   }
   if (frontendFiles.length > 0) {
     commands.push(`${eslint} --fix ${quote(frontendFiles)}`);
@@ -29,6 +30,18 @@ module.exports = (stagedFiles) => {
 
   return commands;
 };
+
+/**
+ * Returns a regular expression for the file filter of Spotless, which is matched against the absolute path. Every
+ * character except letters, digits, "_" and "-" is replaced by ".", which matches any character. So the pattern
+ * matches both "/" and "\" as separator and contains no characters that the Windows command line interprets.
+ *
+ * @param {string} file relative path
+ * @returns {string} the regular expression
+ */
+function toSpotlessPattern(file) {
+  return ".*" + file.replace(/[^A-Za-z0-9_-]/g, ".");
+}
 
 /**
  * Quotes the paths, so that paths with spaces are passed as one argument.

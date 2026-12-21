@@ -40,7 +40,7 @@ the staged changes and provides a documented way to make Node.js available to ho
   `npm install` or `npm ci` is run.
 - The hook in `.husky/pre-commit` runs lint-staged. The configuration in `lint-staged.config.js` runs, one after
   another:
-  1. Spotless for the Java files of the backend, if Java files are staged,
+  1. Spotless for the staged Java files of the backend,
   2. ESLint with `--fix` for the TypeScript and HTML files of the frontend,
   3. Prettier for all staged files it supports.
 - Findings of ESLint that cannot be fixed automatically stop the commit.
@@ -54,8 +54,7 @@ the staged changes and provides a documented way to make Node.js available to ho
   changes are formatted.
 - Good, because ESLint findings are reported when committing instead of in the CI.
 - Bad, because two additional packages are installed in the root.
-- Bad, because a commit of Java files takes a few seconds longer, as Spotless is started through Maven. Spotless
-  formats all Java files of the backend, as its file filter cannot be passed reliably on all platforms.
+- Bad, because a commit of Java files takes a few seconds longer, as Spotless is started through Maven.
 - Bad, because the commit is stopped if formatting a partially staged file changes lines next to changes that are
   not staged, as lint-staged cannot restore them then. The file has to be formatted or staged completely.
 - Bad, because the hook can be skipped with `git commit --no-verify`. The CI still checks the formatting.
