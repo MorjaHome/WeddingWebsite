@@ -35,18 +35,13 @@ jobs:
           cache: "maven"
       - name: Build and test
         run: ./mvnw -B verify
-      - name: Upload the coverage report
-        id: coverage
-        if: success() || failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Upload the coverage report to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          name: coverage-report
-          path: "backend/target/site/jacoco"
-      - name: Link the coverage report
-        if: (success() || failure()) && steps.coverage.outputs.artifact-url != ''
-        env:
-          REPORT_URL: ${{ steps.coverage.outputs.artifact-url }}
-        run: echo "[Coverage report]($REPORT_URL)" >> "$GITHUB_STEP_SUMMARY"
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: backend/target/site/jacoco/jacoco.xml
+          flags: backend
+          disable_search: true
       - name: Upload the test reports
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -78,7 +73,14 @@ jobs:
       - name: Build
         run: npm run build
       - name: Test
-        run: npm run test -- --watch=false
+        run: npm run test -- --watch=false --coverage
+      - name: Upload the coverage report
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: frontend/coverage/weddingwebsite/lcov.info
+          flags: frontend
+          disable_search: true
 
   format:
     name: "Format: check"
