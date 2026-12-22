@@ -23,9 +23,18 @@ import org.springframework.context.annotation.Bean;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
+/**
+ * Provides a PostgreSQL database for integration tests with Testcontainers. It requires Docker.
+ */
 @TestConfiguration(proxyBeanMethods = false)
 class TestcontainersConfiguration {
 
+    /**
+     * Creates the database container in the version used in production. {@code @ServiceConnection} configures the data
+     * source of the application with its address and credentials.
+     *
+     * @return the container, started by Spring before the application context
+     */
     @Bean
     @ServiceConnection
     PostgreSQLContainer postgresContainer() {

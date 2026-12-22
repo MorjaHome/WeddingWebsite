@@ -31,6 +31,14 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 @Configuration
 public class SecurityConfiguration {
 
+    /**
+     * Defines the rules of Spring Security. The rules are checked from top to bottom, so the health check is permitted
+     * before the other actuator endpoints are closed. Requests without a login are answered with {@code 401} instead of
+     * the default {@code 403}, as no login method is configured yet.
+     *
+     * @param http the builder of the security configuration provided by Spring Security
+     * @return the filter chain that applies the rules to every request
+     */
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http.authorizeHttpRequests(requests -> requests.requestMatchers("/actuator/health").permitAll()

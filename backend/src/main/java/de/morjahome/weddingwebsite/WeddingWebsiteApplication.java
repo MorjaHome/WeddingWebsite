@@ -26,6 +26,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class WeddingWebsiteApplication {
 
+    /**
+     * Starts the application.
+     *
+     * @param args the command line arguments, passed on to Spring Boot
+     */
     public static void main(String[] args) {
         SpringApplication.run(WeddingWebsiteApplication.class, args);
     }

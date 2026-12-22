@@ -32,7 +32,8 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Frontend served by the backend, with routes of the frontend forwarded to its `index.html`
 + Security configuration that permits the frontend and the health check and requires a login for the API and the
   other actuator endpoints
-+ Code conventions to annotate every package with `@NullMarked` of JSpecify and for the tags used in JavaDoc
++ Code conventions to annotate every package with `@NullMarked` of JSpecify, to write JavaDoc for every type and
+  method and for the tags used in JavaDoc
 + Shared IntelliJ IDEA run configuration of the backend and instructions for local development
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop

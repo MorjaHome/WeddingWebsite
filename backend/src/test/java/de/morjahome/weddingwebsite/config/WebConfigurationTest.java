@@ -30,6 +30,11 @@ import org.springframework.test.web.servlet.assertj.MvcTestResult;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
+/**
+ * Tests which requests the {@link SecurityConfiguration} permits and how the {@link SinglePageApplicationConfiguration}
+ * serves the frontend. It is a slice test of the web layer without a database. The files in
+ * {@code src/test/resources/static} stand in for the built frontend.
+ */
 @WebMvcTest
 @Import({SecurityConfiguration.class, SinglePageApplicationConfiguration.class})
 class WebConfigurationTest {
