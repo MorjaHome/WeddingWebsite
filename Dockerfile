@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: build the backen
+# Stage 2: build the backend
 FROM eclipse-temurin:25-jdk AS backend
 WORKDIR /build/backend
 COPY backend/ ./
