@@ -19,6 +19,7 @@ package de.morjahome.weddingwebsite.config;
 
 import java.io.IOException;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -34,10 +35,10 @@ public class SinglePageApplicationConfiguration implements WebMvcConfigurer {
                 .addResolver(new IndexFallbackResourceResolver());
     }
 
-    public static class IndexFallbackResourceResolver extends PathResourceResolver {
+    private static class IndexFallbackResourceResolver extends PathResourceResolver {
 
         @Override
-        protected Resource getResource(String resourcePath, Resource location) throws IOException {
+        protected @Nullable Resource getResource(String resourcePath, Resource location) throws IOException {
             Resource resource = location.createRelative(resourcePath);
             if (resource.isReadable()) {
                 return resource;

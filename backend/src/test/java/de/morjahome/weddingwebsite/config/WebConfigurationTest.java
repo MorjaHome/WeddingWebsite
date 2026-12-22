@@ -31,14 +31,14 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 
 @WebMvcTest
 @Import({SecurityConfiguration.class, SinglePageApplicationConfiguration.class})
-public class WebConfigurationTest {
+class WebConfigurationTest {
 
     @Autowired
     private MockMvcTester mockMvc;
 
     @ParameterizedTest
     @ValueSource(strings = {"/rsvp", "/rsvp/edit"})
-    void shouldReturnIndexWhenRouteOfFrontendIsReqeuested(String path) {
+    void shouldReturnIndexWhenRouteOfFrontendIsRequested(String path) {
         // given
         // Nothing to prepare, src/test/resources/static contains the index.html file
 
