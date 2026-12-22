@@ -17,6 +17,7 @@
 
 package de.morjahome.weddingwebsite.config;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +48,18 @@ class WebConfigurationTest {
 
         // then
         assertThat(result).hasStatusOk().bodyText().contains("<title>Test</title>");
+    }
+
+    @Test
+    void shouldReturnFileWhenFileExists() {
+        // given
+        // Nothing to prepare, src/test/resources/static contains the test.js file
+
+        // when
+        MvcTestResult result = mockMvc.get().uri("/test.js").exchange();
+
+        // then
+        assertThat(result).hasStatusOk().bodyText().contains("console.log");
     }
 
     @ParameterizedTest
