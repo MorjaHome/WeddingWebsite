@@ -174,7 +174,9 @@ sequenceDiagram
    returns the same response.
 2. On success, the backend creates a session with an `HttpOnly`, `Secure` and `SameSite` cookie and resets the failed
    attempts. Requests that change data require a CSRF token →
-   [Code Conventions](../conventions/code-conventions.md#security).
+   [Code Conventions](../conventions/code-conventions.md#security). Requests to the host API without a session are
+   answered with `401 Unauthorized` and a `ProblemDetail` like every other error, also if a request that changes data
+   has no CSRF token.
 3. With every request to the host API, the backend checks that the account still exists and that its password was
    not changed after the login (`password_changed_at`). Otherwise, it ends the session and answers with
    `401 Unauthorized` and the reason, and the frontend shows a notice that the access was removed or that the

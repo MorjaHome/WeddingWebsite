@@ -21,6 +21,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
+/**
+ * Tests that the application starts with all its configuration. It requires Docker for the database provided by the
+ * {@link TestcontainersConfiguration}.
+ */
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 class WeddingWebsiteApplicationIT {

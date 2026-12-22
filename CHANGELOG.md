@@ -29,5 +29,11 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Test coverage of the backend and the frontend shown in pull requests with Codecov
 + Release version maintained only in the `pom.xml` of the backend and set in the release process
 + Codecov badge in the README
++ Frontend served by the backend, with routes of the frontend forwarded to its `index.html`
++ Security configuration that permits the frontend and the health check and requires a login for the API and the
+  other actuator endpoints
++ Code conventions to annotate every package with `@NullMarked` of JSpecify, to write JavaDoc for every package, type
+  and method and for the tags used in JavaDoc
++ Shared IntelliJ IDEA run configuration of the backend and instructions for local development
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop

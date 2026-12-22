@@ -166,18 +166,24 @@ contain a license header.
 
 JavaDoc is **required** for
 
-- all public classes, interfaces, records and enums,
-- every method (including private methods) whose name and signature do not fully convey what it is used for,
-  which side effects it has, which preconditions apply or which exceptions it throws.
+- every package, in its `package-info.java`, describing what the package contains,
+- every class, interface, record and enum, including nested types and test classes. For a nested type, it also
+  explains why the type is nested. For a test class, it describes what is tested, if it is not a single class, and
+  what the test needs, e.g. test data or Docker,
+- every method, including private methods.
 
-JavaDoc is **not required** for getters and setters without logic, constructors without logic and `@Override`
-methods that do not change the documented behavior.
+JavaDoc is **not required** for getters and setters without logic, constructors without logic (including the default
+constructor that Java adds), `equals`, `hashCode` and `toString`, `@Override` methods that do not change the documented behavior and test methods, whose name already
+describes the tested behavior.
 
 If JavaDoc is written
 
 - every parameter, the return value and every thrown exception is tagged and described,
 - `@throws` is used instead of `@exception`,
 - tags that are no longer valid are removed when the method changes.
+
+`{@code}`, `{@link}` and `@see` are used where they help the reader. `@author`, `@version` and `@since` are not used:
+the Git history shows who changed a class and when, and the version is maintained in the `pom.xml` of the backend.
 
 ---
 
@@ -246,6 +252,9 @@ The members of a class are ordered as follows:
 - Points in time are represented as `Instant` (UTC).
 - `Optional` is only used as a return type, never as a field or parameter.
 - Methods returning collections never return `null`, but an empty collection.
+- Every package is annotated with `@NullMarked` ([JSpecify](https://jspecify.dev/)) in a `package-info.java` in
+  `src/main`. Types are therefore not `null` unless they are annotated with `@Nullable`
+  (`org.jspecify.annotations.Nullable`).
 
 ---
 

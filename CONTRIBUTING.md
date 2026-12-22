@@ -16,6 +16,7 @@ and make sure you understand it.
 | [Pull Requests](#pull-requests)                                 |
 | [Changelog](#changelog)                                         |
 | [Releases](#releases)                                           |
+| [Local Development](#local-development)                         |
 | [Code Conventions](#code-conventions)                           |
 | [AI Agents](#ai-agents)                                         |
 | [Dependency Updates](#dependency-updates)                       |
@@ -295,6 +296,29 @@ release, the version is `0.0.0`. The frontend has no version of its own, as it i
 
 Release tags have the format `v<version>`, e.g. `v1.0.0`, and pre-releases `v1.0.0-rc.1`.
 Other tags starting with `v` must not be created.
+
+---
+
+## Local Development
+
+You need a JDK 25, Node.js in the version of [`.nvmrc`](.nvmrc) and Docker.
+
+The backend is started with the shared run configuration `WeddingWebsiteApplication` of IntelliJ IDEA (stored in
+[`.run/`](.run)) or in `backend/` with:
+
+```sh
+./mvnw spring-boot:run
+```
+
+On startup, Spring Boot starts PostgreSQL with [`backend/compose.yaml`](backend/compose.yaml). Docker has to be running
+and port 5432 has to be free, e.g. a locally installed PostgreSQL has to be stopped. The run configuration starts the
+backend in `backend/`, as Spring Boot looks for the Compose file in the working directory.
+
+The frontend is developed with the development server of the Angular CLI, started in `frontend/` with `npm start`.
+
+To check how the backend serves the frontend, build the frontend with `npm run build` in `frontend/`, copy the content
+of `frontend/dist/weddingwebsite/browser/` to `backend/src/main/resources/static/` and restart the backend. The
+directory is ignored by Git. The website is then available at `http://localhost:8080`.
 
 ---
 
