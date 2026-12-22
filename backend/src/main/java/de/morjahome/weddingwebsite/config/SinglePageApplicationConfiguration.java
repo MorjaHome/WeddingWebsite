@@ -46,7 +46,7 @@ public class SinglePageApplicationConfiguration implements WebMvcConfigurer {
         @Override
         protected @Nullable Resource getResource(String resourcePath, Resource location) throws IOException {
             Resource resource = super.getResource(resourcePath, location);
-            if (resource != null || isRouteOfFrontend(resourcePath)) {
+            if (resource != null || !isRouteOfFrontend(resourcePath)) {
                 return resource;
             }
             return super.getResource("index.html", location);

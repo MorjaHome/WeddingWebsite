@@ -63,7 +63,7 @@ class WebConfigurationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/missing.js", "/api/missing", "/actuator/missing"})
+    @ValueSource(strings = {"/missing.js", "/api", "/api/missing", "/actuator", "/actuator/missing"})
     void shouldReturnNotFoundWhenPathIsNoFileAndNoRouteOfFrontend(String path) {
         // given
         // The request is logged in, so that the security configuration does not reject it first
