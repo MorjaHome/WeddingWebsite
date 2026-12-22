@@ -1,5 +1,7 @@
 # WeddingWebsite
 
+[![codecov](https://codecov.io/gh/MorjaHome/WeddingWebsite/graph/badge.svg)](https://codecov.io/gh/MorjaHome/WeddingWebsite)
+
 A small, self-hosted web application for a wedding. It gives guests all relevant information at a glance,
 lets them respond to the invitation and makes it easy to share photos and videos of the day.
 
