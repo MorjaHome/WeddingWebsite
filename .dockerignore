@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/.angular
+**/target
+**/coverage
+backend/src/main/resources/static
+.git
+.idea
+.run
+*.iml
