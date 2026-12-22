@@ -27,5 +27,7 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Frontend skeleton with Angular 22, Angular Material, Transloco for German and English and ESLint
 + Pre-commit hook that formats the staged files and fixes findings of ESLint
 + Test coverage of the backend and the frontend shown in pull requests with Codecov
++ Release version maintained only in the `pom.xml` of the backend and set in the release process
++ Codecov badge in the README
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop
