@@ -45,19 +45,19 @@ public class SinglePageApplicationConfiguration implements WebMvcConfigurer {
 
         @Override
         protected @Nullable Resource getResource(String resourcePath, Resource location) throws IOException {
-            Resource resource = location.createRelative(resourcePath);
-            if (resource.isReadable()) {
+            Resource resource = super.getResource(resourcePath, location);
+            if (resource != null || isRouteOfFrontend(resourcePath)) {
                 return resource;
             }
-            if (!isRouteOfFrontend(resourcePath)) {
-                return null;
-            }
-            return location.createRelative("index.html");
+            return super.getResource("index.html", location);
         }
 
         private static boolean isRouteOfFrontend(String resourcePath) {
-            return !(resourcePath.startsWith("api/") || resourcePath.startsWith("actuator/")
-                    || resourcePath.contains("."));
+            return !(isInside(resourcePath, "api") || isInside(resourcePath, "actuator") || resourcePath.contains("."));
+        }
+
+        private static boolean isInside(String resourcePath, String directory) {
+            return resourcePath.equals(directory) || resourcePath.startsWith(directory + "/");
         }
     }
 }
