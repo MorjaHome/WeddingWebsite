@@ -15,6 +15,10 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Root package of the WeddingWebsite application with its entry point. The features, the shared building blocks and the
+ * configuration are located in subpackages.
+ */
 @NullMarked
 package de.morjahome.weddingwebsite;
 

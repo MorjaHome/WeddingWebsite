@@ -15,6 +15,9 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+/**
+ * Configuration of the application, e.g. Spring Security and the delivery of the frontend.
+ */
 @NullMarked
 package de.morjahome.weddingwebsite.config;
 

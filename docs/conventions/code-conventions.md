@@ -166,13 +166,14 @@ contain a license header.
 
 JavaDoc is **required** for
 
+- every package, in its `package-info.java`, describing what the package contains,
 - every class, interface, record and enum, including nested types and test classes. For a nested type, it also
   explains why the type is nested. For a test class, it describes what is tested, if it is not a single class, and
   what the test needs, e.g. test data or Docker,
 - every method, including private methods.
 
-JavaDoc is **not required** for getters and setters without logic, constructors without logic, `equals`, `hashCode`
-and `toString`, `@Override` methods that do not change the documented behavior and test methods, whose name already
+JavaDoc is **not required** for getters and setters without logic, constructors without logic (including the default
+constructor that Java adds), `equals`, `hashCode` and `toString`, `@Override` methods that do not change the documented behavior and test methods, whose name already
 describes the tested behavior.
 
 If JavaDoc is written
