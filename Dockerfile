@@ -18,7 +18,7 @@ RUN cp target/weddingwebsite-*.jar application.jar \
     && java -Djarmode=tools -jar application.jar extract --layers --destination extracted
 
 # Stage 3: runtime
-FROM eclipse-temurin:25-jdk
+FROM eclipse-temurin:25-jre
 RUN groupadd --system weddingwebsite && useradd --system --gid weddingwebsite --no-create-home weddingwebsite
 WORKDIR /app
 COPY --from=backend /build/backend/extracted/dependencies/ ./
