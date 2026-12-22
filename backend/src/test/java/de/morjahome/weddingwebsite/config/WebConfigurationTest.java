@@ -1,0 +1,77 @@
+/*
+ * Copyright (C) 2026 The WeddingWebsite Contributors
+ *
+ * This file is part of WeddingWebsite.
+ *
+ * WeddingWebsite is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation, either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * WeddingWebsite is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ * the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with WeddingWebsite.
+ * If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package de.morjahome.weddingwebsite.config;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpStatus;
+import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import org.springframework.test.web.servlet.assertj.MvcTestResult;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+
+@WebMvcTest
+@Import({SecurityConfiguration.class, SinglePageApplicationConfiguration.class})
+public class WebConfigurationTest {
+
+    @Autowired
+    private MockMvcTester mockMvc;
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/rsvp", "/rsvp/edit"})
+    void shouldReturnIndexWhenRouteOfFrontendIsReqeuested(String path) {
+        // given
+        // Nothing to prepare, src/test/resources/static contains the index.html file
+
+        // when
+        MvcTestResult result = mockMvc.get().uri(path).exchange();
+
+        // then
+        assertThat(result).hasStatusOk().bodyText().contains("<title>Test</title>");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/missing.js", "/api/missing", "/actuator/missing"})
+    void shouldReturnNotFoundWhenPathIsNoFileAndNoRouteOfFrontend(String path) {
+        // given
+        // The request is logged in, so that the security configuration does not reject it first
+
+        // when
+        MvcTestResult result = mockMvc.get().uri(path).with(user("host")).exchange();
+
+        // then
+        assertThat(result).hasStatus(HttpStatus.NOT_FOUND);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/missing", "/actuator/info"})
+    void shouldRequireLoginWhenApiOrActuatorIsRequested(String path) {
+        // given
+        // Nothing to prepare, the request contains no login
+
+        // when
+        MvcTestResult result = mockMvc.get().uri(path).exchange();
+
+        // then
+        assertThat(result).hasStatus(HttpStatus.UNAUTHORIZED);
+    }
+}

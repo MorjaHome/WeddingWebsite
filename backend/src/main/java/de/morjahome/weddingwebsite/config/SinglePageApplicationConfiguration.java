@@ -1,0 +1,56 @@
+/*
+ * Copyright (C) 2026 The WeddingWebsite Contributors
+ *
+ * This file is part of WeddingWebsite.
+ *
+ * WeddingWebsite is free software: you can redistribute it and/or modify it under the terms of the
+ * GNU General Public License as published by the Free Software Foundation, either version 3 of the License,
+ * or (at your option) any later version.
+ *
+ * WeddingWebsite is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+ * the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
+ * License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along with WeddingWebsite.
+ * If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package de.morjahome.weddingwebsite.config;
+
+import java.io.IOException;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.Resource;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.resource.PathResourceResolver;
+
+@Configuration
+public class SinglePageApplicationConfiguration implements WebMvcConfigurer {
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/**").addResourceLocations("classpath:/static/").resourceChain(true)
+                .addResolver(new IndexFallbackResourceResolver());
+    }
+
+    public static class IndexFallbackResourceResolver extends PathResourceResolver {
+
+        @Override
+        protected Resource getResource(String resourcePath, Resource location) throws IOException {
+            Resource resource = location.createRelative(resourcePath);
+            if (resource.isReadable()) {
+                return resource;
+            }
+            if (!isRouteOfFrontend(resourcePath)) {
+                return null;
+            }
+            return location.createRelative("index.html");
+        }
+
+        private static boolean isRouteOfFrontend(String resourcePath) {
+            return !(resourcePath.startsWith("api/") || resourcePath.startsWith("actuator/")
+                    || resourcePath.contains("."));
+        }
+    }
+}
