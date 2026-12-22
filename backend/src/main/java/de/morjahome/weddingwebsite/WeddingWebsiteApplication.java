@@ -20,6 +20,9 @@ package de.morjahome.weddingwebsite;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+/**
+ * Entry point of the WeddingWebsite application.
+ */
 @SpringBootApplication
 public class WeddingWebsiteApplication {
 

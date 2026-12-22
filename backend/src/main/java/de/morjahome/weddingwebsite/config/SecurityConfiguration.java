@@ -24,6 +24,10 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 
+/**
+ * Configures which requests require a login. The frontend and the health check are public, the API and the other
+ * actuator endpoints require a login.
+ */
 @Configuration
 public class SecurityConfiguration {
 
