@@ -246,6 +246,9 @@ The members of a class are ordered as follows:
 - Points in time are represented as `Instant` (UTC).
 - `Optional` is only used as a return type, never as a field or parameter.
 - Methods returning collections never return `null`, but an empty collection.
+- Every package is annotated with `@NullMarked` ([JSpecify](https://jspecify.dev/)) in a `package-info.java` in
+  `src/main`. Types are therefore not `null` unless they are annotated with `@Nullable`
+  (`org.jspecify.annotations.Nullable`).
 
 ---
 
