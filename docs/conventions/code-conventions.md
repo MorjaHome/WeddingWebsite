@@ -179,6 +179,9 @@ If JavaDoc is written
 - `@throws` is used instead of `@exception`,
 - tags that are no longer valid are removed when the method changes.
 
+`{@code}`, `{@link}` and `@see` are used where they help the reader. `@author`, `@version` and `@since` are not used:
+the Git history shows who changed a class and when, and the version is maintained in the `pom.xml` of the backend.
+
 ---
 
 ## Error Handling

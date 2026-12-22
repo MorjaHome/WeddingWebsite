@@ -29,6 +29,8 @@ import org.springframework.web.servlet.resource.PathResourceResolver;
 /**
  * Serves the built frontend and forwards routes of the frontend to its {@code index.html}, so that the Angular router
  * can handle them when a page is loaded directly.
+ *
+ * @see SecurityConfiguration
  */
 @Configuration
 public class SinglePageApplicationConfiguration implements WebMvcConfigurer {
