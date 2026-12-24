@@ -321,8 +321,8 @@ To check how the backend serves the frontend, build the frontend with `npm run b
 of `frontend/dist/weddingwebsite/browser/` to `backend/src/main/resources/static/` and restart the backend. The
 directory is ignored by Git. The website is then available at `http://localhost:8080`.
 
-To check the container image, copy [`.env.example`](.env.example) to `.env`, set a password and run in the root of the
-repository:
+To check the container image, copy [`.env.example`](.env.example) to `.env`, set the passwords and run in the root of
+the repository:
 
 ```sh
 docker compose build
@@ -331,7 +331,8 @@ docker compose up -d
 
 This starts the image with PostgreSQL as an operator would run it, also at `http://localhost:8080`. Stop the backend
 started from the IDE before, as both use port 8080. `docker compose down` stops the containers and keeps the data,
-`docker compose down -v` also deletes it.
+`docker compose down -v` also deletes it. The users and passwords of the database are only applied when the database
+is created, so after changing them in the `.env` file, the data has to be deleted with `docker compose down -v`.
 
 ---
 

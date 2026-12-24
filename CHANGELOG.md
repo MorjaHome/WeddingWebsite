@@ -36,7 +36,8 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
   and method and for the tags used in JavaDoc
 + Shared IntelliJ IDEA run configuration of the backend and instructions for local development
 + Container image with the backend and the built frontend, running as a non-root user
-+ Docker Compose file and environment template for operators
++ Docker Compose file and environment template for operators, with separate database users for the migrations and
+  the application
 + Image build in the CI for every pull request and Dependabot updates of the base images
 
 [Unreleased]: https://github.com/MorjaHome/WeddingWebsite/commits/develop
