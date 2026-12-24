@@ -81,3 +81,38 @@ updates:
     groups:
       tools-minor-and-patch:
         update-types: ["minor", "patch"]
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "02:00"
+      timezone: "Europe/Berlin"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    pull-request-branch-name:
+      template: "{prefix}/docker/{name}"
+      branch-name-case: lowercase
+    ignore:
+      # Major versions of Node, Java and PostgreSQL are changed deliberately, see the ADRs
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: tuesday
+      time: "02:00"
+      timezone: "Europe/Berlin"
+    commit-message:
+      prefix: "build"
+      include: "scope"
+    pull-request-branch-name:
+      template: "{prefix}/docker/{name}"
+      branch-name-case: lowercase
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
