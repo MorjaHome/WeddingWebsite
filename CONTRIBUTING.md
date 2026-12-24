@@ -312,13 +312,26 @@ The backend is started with the shared run configuration `WeddingWebsiteApplicat
 
 On startup, Spring Boot starts PostgreSQL with [`backend/compose.yaml`](backend/compose.yaml). Docker has to be running
 and port 5432 has to be free, e.g. a locally installed PostgreSQL has to be stopped. The run configuration starts the
-backend in `backend/`, as Spring Boot looks for the Compose file in the working directory.
+backend in `backend/`, as Spring Boot looks for the Compose file in the working directory. Started in the root of the
+repository, it would use the [`compose.yaml`](compose.yaml) for operators instead.
 
 The frontend is developed with the development server of the Angular CLI, started in `frontend/` with `npm start`.
 
 To check how the backend serves the frontend, build the frontend with `npm run build` in `frontend/`, copy the content
 of `frontend/dist/weddingwebsite/browser/` to `backend/src/main/resources/static/` and restart the backend. The
 directory is ignored by Git. The website is then available at `http://localhost:8080`.
+
+To check the container image, copy [`.env.example`](.env.example) to `.env`, set a password and run in the root of the
+repository:
+
+```sh
+docker compose build
+docker compose up -d
+```
+
+This starts the image with PostgreSQL as an operator would run it, also at `http://localhost:8080`. Stop the backend
+started from the IDE before, as both use port 8080. `docker compose down` stops the containers and keeps the data,
+`docker compose down -v` also deletes it.
 
 ---
 
