@@ -57,14 +57,21 @@ storage. How backups are made is outside of the scope of the application.
 - The application runs as **one instance**. Sessions → [Data Model](data-model.md), background jobs →
   [Flows](flows.md#background-jobs) and incomplete uploads rely on it.
 - The containers do not run as root.
-- The database user of the application only has the permissions the application needs.
-- The application provides a health check at `/actuator/health`, which the container runtime uses to restart it if
-  necessary → [API](api.md#other-endpoints).
+- The database user of the application only has the permissions the application needs. Migrations use the owner of
+  the database, the running application a user that may only read and write data →
+  [ADR-0025](../adr/0025-separate-database-roles-for-migrations-and-runtime.md).
+- The application provides a health check at `/actuator/health`, e.g. for monitoring → [API](api.md#other-endpoints).
+  The container has no health check yet, as Docker Compose does not restart unhealthy containers →
+  [ADR-0024](../adr/0024-build-container-image-with-multi-stage-dockerfile.md).
 - The malware scanner holds its signatures in memory and needs about 1 to 1.5 GB of memory →
   [ADR-0014](../adr/0014-scan-uploaded-media-for-malware.md).
 
 ## Reference Setup
 
-The repository contains a Docker Compose file that starts all services with the network and volumes described above.
-It is the reference for operators and is used for local development. It is created together with the project
-skeleton.
+The [`compose.yaml`](../../compose.yaml) in the root of the repository is the reference for operators. It starts the
+application and PostgreSQL with the network and volumes described above and reads its values from a `.env` file,
+created from [`.env.example`](../../.env.example). The other services are added together with the features that need
+them. The application is only reachable from the server itself, so that a reverse proxy forwards the requests to it.
+
+Local development uses [`backend/compose.yaml`](../../backend/compose.yaml) instead, which only starts PostgreSQL and
+makes it reachable from the machine of the developer → [CONTRIBUTING.md](../../CONTRIBUTING.md#local-development).

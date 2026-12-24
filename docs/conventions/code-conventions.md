@@ -173,8 +173,8 @@ JavaDoc is **required** for
 - every method, including private methods.
 
 JavaDoc is **not required** for getters and setters without logic, constructors without logic (including the default
-constructor that Java adds), `equals`, `hashCode` and `toString`, `@Override` methods that do not change the documented behavior and test methods, whose name already
-describes the tested behavior.
+constructor that Java adds), `equals`, `hashCode` and `toString`, `@Override` methods that do not change the
+documented behavior and test methods, whose name already describes the tested behavior.
 
 If JavaDoc is written
 
