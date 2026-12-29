@@ -392,7 +392,9 @@ Migrations are managed with [Flyway](https://documentation.red-gate.com/flyway).
 - Paginated responses use the format of Spring Data's `PagedModel`:
   `{ "content": [ … ], "page": { "size": 20, "number": 0, "totalElements": 57, "totalPages": 3 } }`.
 - Data that is needed completely to build a form or a page is not paginated.
-- The frontend only shows the pagination if there is more than one page.
+- How lists are shown page by page (navigation and page sizes) is defined in the specification
+  ([General Principles](../specification/general-principles.md#principles), Long Lists). The backend always reads
+  them page by page, so that a request never loads the complete list.
 
 ### OpenAPI
 

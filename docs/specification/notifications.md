@@ -28,8 +28,12 @@ not used.
 The default values and allowed values of these settings are defined in
 [WW-SET-002](settings.md#ww-set-002-host-settings).
 
-**Secrets:** Passwords and webhooks are stored encrypted and are never shown in full again after they have been
-saved.
+**Secrets:** Passwords and webhooks are stored encrypted and are never shown again after they have been saved, also
+not shortened. To change them, the host enters them again.
+
+**Webhook Names:** Every Discord webhook has a name, under which it is shown in the host area. When a webhook is
+added, the name is prefilled with the name of the webhook in Discord and can be changed. The password of the mail
+server is only shown as saved.
 
 **Test Message:** For each channel, including the alert channel →
 [WW-NOTIFY-005](#ww-notify-005-alert-channel), the host can send a test message to check the configuration. The result
@@ -134,7 +138,8 @@ independent of the other recipients and settings.
 - storage warnings and rejected uploads due to full storage → [WW-MEDIA-011](media.md#ww-media-011-storage),
 - privacy requests → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts).
 
-**Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks. Together,
+**Recipients:** The alert channel consists of a list of e-mail addresses and a list of Discord webhooks, which are
+shown and stored like the other recipients → [WW-NOTIFY-001](#ww-notify-001-notification-channels). Together,
 the lists must contain at least one entry as soon as the website processes personal data of users: before the RSVP
 form becomes available → [WW-RSVP-001](rsvp.md#ww-rsvp-001-rsvp-form) and before an upload link can be created or
 activated → [WW-MEDIA-001](media.md#ww-media-001-upload-links). Privacy requests can only be sent while the alert

@@ -28,6 +28,7 @@ See [Contributing](CONTRIBUTING.md#changelog) for details.
 + Pre-commit hook that formats the staged files and fixes findings of ESLint
 + Test coverage of the backend and the frontend shown in pull requests with Codecov
 + Release version maintained only in the `pom.xml` of the backend and set in the release process
++ Completeness check of the specification and the documentation as a step of every release
 + Codecov badge in the README
 + Frontend served by the backend, with routes of the frontend forwarded to its `index.html`
 + Security configuration that permits the frontend and the health check and requires a login for the API and the

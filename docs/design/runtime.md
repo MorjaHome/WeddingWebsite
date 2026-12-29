@@ -27,14 +27,15 @@ flowchart LR
 
 External services are optional and only used if they are configured → [Configuration](configuration.md):
 
-| Service            | Purpose                                                             |
-| ------------------ | ------------------------------------------------------------------- |
-| Mail server (SMTP) | E-mail notifications and confirmation e-mails → WW-NOTIFY-001       |
-| Discord            | Notifications via webhooks → WW-NOTIFY-001                          |
-| GitHub             | Transmission of the contact page of the developers → WW-CONTACT-002 |
+| Service            | Purpose                                                       |
+| ------------------ | ------------------------------------------------------------- |
+| Mail server (SMTP) | E-mail notifications and confirmation e-mails → WW-NOTIFY-001 |
+| Discord            | Notifications via webhooks → WW-NOTIFY-001                    |
 
 ## Network
 
+- The reverse proxy does not write the paths of requests to its access log, as they can contain the token of an
+  access link or of another secret link → WW-PAGE-006.
 - Only the reverse proxy is reachable from outside. The application, the database, the object storage and the
   malware scanner are only reachable within an internal network.
 - The application only accepts forwarded headers (e.g. the address of the user for the spam protection →

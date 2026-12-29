@@ -107,6 +107,7 @@ marker with the number of affected items, e.g. the number of quarantined files.
 | Media         | Upload links, gallery links, files, quarantine and storage → [Media](media.md)                                                       |
 | Notifications | Channels and events, alert channel and failed notifications → [Notifications](notifications.md)                                      |
 | Messages      | General requests and privacy requests in separate overviews → [WW-CONTACT-004](contact.md#ww-contact-004-contact-form-for-the-hosts) |
+| Access        | Access links of the public website and the access protection → [WW-PAGE-006](page-structure.md#ww-page-006-access-links)             |
 | Legal         | Legal notice and privacy information → [Legal](legal.md)                                                                             |
 | Account       | Changing the own password and logging out → [WW-HOST-001](#ww-host-001-access)                                                       |
 
@@ -142,6 +143,8 @@ and privacy requests.
 
 **Filter:** The table can be filtered by event and by period. By default, it shows the current event and the last 30
 days.
+
+**Export:** The table can be exported as a CSV file with the filters of the view.
 
 **Time Zone:** Days are counted in the time zone of the event → [WW-HOST-004](#ww-host-004-events).
 
