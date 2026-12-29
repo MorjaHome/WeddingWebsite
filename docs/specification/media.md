@@ -185,7 +185,7 @@ upload links that are clean and not hidden.
 **Uploader Name:** The uploader name of a file is shown with the file, if it was provided.
 
 **Overview:** The files are shown as previews in a grid, sorted by capture time or, if it is unknown, by upload time.
-The overview is paginated.
+The overview is shown page by page → [General Principles](general-principles.md#principles) (Long Lists).
 
 **Single View:** A file can be opened in full size. Videos are played in the browser. If a video cannot be played in
 the browser, it is offered for download instead.

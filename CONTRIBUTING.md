@@ -262,20 +262,25 @@ Releases are planned and executed by the maintainer only. Each release is tracke
 
 1. A `release/<version>` branch is created from `develop`. The version follows
    [Semantic Versioning](https://semver.org/) (see [Versioning](#versioning)).
-2. The version in `backend/pom.xml` is set to the new version, e.g. with
+2. The release is checked for completeness: every issue of the milestone is closed or moved to another milestone, no
+   requirement implemented by the release is still marked as planned in the
+   [specification](docs/specification/README.md), and the documentation (e.g. the design, the configuration for
+   operators and the base legal texts) describes the state of the release. Findings are fixed in the release branch or
+   planned as issues.
+3. The version in `backend/pom.xml` is set to the new version, e.g. with
    `./mvnw versions:set -DnewVersion=<version> -DgenerateBackupPoms=false` in `backend/`.
-3. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
+4. The `[Unreleased]` section of the changelog is renamed to the new version with the release date.
    A new, empty `## [Unreleased]` section is added above it and the comparison links at the end of the
    changelog are updated.
-4. The expiry date in the `security.txt` of the website is updated to one year after the release date.
-5. The release branch is merged into `master` and back into `develop`. Pull requests into `master` have to be up to
+5. The expiry date in the `security.txt` of the website is updated to one year after the release date.
+6. The release branch is merged into `master` and back into `develop`. Pull requests into `master` have to be up to
    date with `master`. As the merge commit of the previous release only exists on `master`, the pull request of the
    release branch is usually behind `master` and is updated first with "Update branch" (which merges `master` into
    the release branch), so that the required checks run again on the updated branch.
-6. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
+7. A GitHub release is created as a **draft** with the changelog entries of the version. The tag is set
    to the merge commit on `master` and created when the release is published. Publishing the draft only
    after reviewing it avoids wrong tags, as release tags are protected and cannot be changed afterwards.
-7. The milestone of the release is closed.
+8. The milestone of the release is closed.
 
 ### Versioning
 

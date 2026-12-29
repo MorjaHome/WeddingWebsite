@@ -23,7 +23,7 @@ architecture looks the way it does is documented in the [architecture decision r
 | [FAQ](faq.md)                               | Frequently asked questions                                                                      | `WW-FAQ-NNN`     |
 | [Contact](contact.md)                       | Contact to the developers and to the hosts, and `security.txt`                                  | `WW-CONTACT-NNN` |
 | [Legal](legal.md)                           | Legal notice, privacy policy, storage notice and accessibility statement                        | `WW-LEGAL-NNN`   |
-| [Page Structure](page-structure.md)         | Layout, menu, link pages, contact overview and error pages                                      | `WW-PAGE-NNN`    |
+| [Page Structure](page-structure.md)         | Layout, menu, link pages, contact overview, error pages and access links                        | `WW-PAGE-NNN`    |
 | [Host Area](host-area.md)                   | Access, events, structure and dashboard of the host area                                        | `WW-HOST-NNN`    |
 | [Media](media.md)                           | Uploading, scanning, releasing and managing photos and videos                                   | `WW-MEDIA-NNN`   |
 | [Settings](settings.md)                     | All settings of the operator and the hosts with their default and allowed values                | `WW-SET-NNN`     |

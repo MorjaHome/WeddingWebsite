@@ -27,7 +27,6 @@ values are defined in the specification.
 | Submissions per origin within the spam period | `WEDDINGWEBSITE_SPAM_MAX_SUBMISSIONS`      |
 | Spam period in minutes                        | `WEDDINGWEBSITE_SPAM_PERIOD_MINUTES`       |
 | Storage space for media in GB                 | `WEDDINGWEBSITE_MEDIA_STORAGE_SPACE_GB`    |
-| Access to GitHub                              | `WEDDINGWEBSITE_GITHUB_TOKEN`              |
 
 ### Connections and Secrets
 

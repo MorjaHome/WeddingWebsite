@@ -261,7 +261,19 @@ The previous edit link becomes invalid immediately.
 
 **Deletion:** The host can delete a response, e.g. if a response was submitted twice.
 
-**Export:** All responses of an event with all guests and answers can be exported as a CSV file.
+**Export:** The responses of an event can be exported as a CSV file or as a print view, which the browser prints or
+saves as a PDF file. Before the export, the hosts select what it contains, so that every recipient only gets the data
+they need:
+
+- which questions are included,
+- whether the names of the guests and the e-mail address are included,
+- whether only attending guests or all guests are included.
+
+Guests of the same response are grouped, so that it is visible who comes with whom. The selection points out that
+answers to text questions can reveal who gave them, even without names.
+
+> **Example:** For their own overview, the hosts export all questions with names. For the caterer, they export only
+> the menu choice and the allergies of attending guests, without names.
 
 ---
 
@@ -281,6 +293,10 @@ attending:
 
 Answers to questions with the scope per guest are counted per guest, answers to questions with the scope per
 response are counted per response.
+
+**Export:** The statistics can be exported as a CSV file or as a print view, like the responses →
+[WW-RSVP-010](#ww-rsvp-010-reviewing-responses). Before the export, the hosts select which questions are included and
+whether only attending guests are counted. The export contains no names.
 
 > **Example:** Two responses with 2 and 3 attending guests and one response with 1 guest not attending result in
 > 5 attending guests and 1 guest not attending. If all attending guests answered the per-guest question "Which

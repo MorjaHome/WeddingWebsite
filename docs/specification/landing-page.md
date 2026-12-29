@@ -29,15 +29,15 @@ block, it fills the landing page below the header.
 
 **Block Types:**
 
-| Block Type              | Content                                                                                                                                                                 |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Title Image             | An image with a heading and an optional subtitle                                                                                                                        |
-| Key Facts               | The hosts, the date and, if defined, the time and the location of the current event, taken from the event data → [WW-HOST-004](host-area.md#ww-host-004-events)         |
-| Text                    | Formatted text with headings, bold and italic text, lists and links                                                                                                     |
-| Schedule                | A list of entries, each with a description and optionally a time and a location                                                                                         |
-| Image                   | An image with an optional caption                                                                                                                                       |
-| Countdown               | The remaining time until the event → [WW-LAND-003](#ww-land-003-countdown)                                                                                              |
-| Location and Directions | An address, notes (e.g. on parking) and buttons to open the address as a destination in external map applications → [WW-LAND-004](#ww-land-004-location-and-directions) |
+| Block Type              | Content                                                                                                                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title Image             | An image with a heading and an optional subtitle                                                                                                                                                         |
+| Key Facts               | The hosts, the date and, if defined, the time and the location of the current event, taken from the event data → [WW-HOST-004](host-area.md#ww-host-004-events)                                          |
+| Text                    | Formatted text with headings, bold and italic text, lists and links                                                                                                                                      |
+| Schedule                | A list of entries, each with a description and optionally a time and a location                                                                                                                          |
+| Image                   | An image with an optional caption                                                                                                                                                                        |
+| Countdown               | The remaining time until the event → [WW-LAND-003](#ww-land-003-countdown)                                                                                                                               |
+| Location and Directions | One or more locations, each with an address, notes (e.g. on parking) and buttons to open the address as a destination in external map applications → [WW-LAND-004](#ww-land-004-location-and-directions) |
 
 **Managing Blocks:** The hosts can create, change, reorder, show, hide and delete content blocks, except for the
 restrictions of the key facts block. Hidden blocks are not shown to users.
@@ -67,9 +67,25 @@ calculated with the time of the server, so that a wrong clock of the device does
 
 ### WW-LAND-004: Location and Directions
 
-The block shows an address, optional notes and buttons that open the address as a destination for route planning in
-Google Maps and in Apple Maps. The buttons are external links → [General Principles](general-principles.md#principles)
-(External Links). The address is only passed to the map application when the user selects a button.
+The block shows any number of locations of the event, e.g. the registry office, the reception and the garden party.
+
+**Locations:** Every location has a label, an address, an optional time and optional notes, and buttons that open the
+address as a destination for route planning in Google Maps and in Apple Maps. The buttons are external links →
+[General Principles](general-principles.md#principles) (External Links). The address is only passed to the map
+application when the user selects a button.
+
+**Carousel:** The locations are shown one at a time in a carousel that works the same way on all devices:
+
+- The user changes the location by swiping, with buttons for the previous and the next location, and with dots below
+  the block that show the position of the location. Every dot names the location it leads to, e.g. "Location 2 of 3:
+  Reception".
+- The carousel changes to the next location automatically about every 7 seconds, so that users notice that there are
+  further locations. A button pauses and resumes the automatic change.
+- The automatic change pauses while the pointer is over the block or an element of the block has the focus. It stops
+  after the user changed the location for the first time, and it is off if the device asks for reduced motion.
+- Locations that change automatically are not announced by screen readers.
+- The next location is partly visible at the edge of the block.
+- If the block has only one location, it is shown without buttons, dots and automatic change.
 
 Maps of third parties are never embedded in the website, as loading them would transfer data of users (e.g. the IP
 address) to third parties when the page is loaded.

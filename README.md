@@ -5,7 +5,8 @@
 A small, self-hosted web application for a wedding. It gives guests all relevant information at a glance,
 lets them respond to the invitation and makes it easy to share photos and videos of the day.
 
-Guests never need an account. Only the host area is protected by a login and it is not linked
+Guests never need an account. They open the website via the QR code or link of their invitation, so that it cannot be
+used by strangers and is not listed by search engines. Only the host area is protected by a login and it is not linked
 anywhere on the public website.
 
 ## Features
